@@ -1358,6 +1358,8 @@ function countTriangles(root: THREE.Object3D): number {
   root.traverse((child) => {
     const mesh = child as THREE.Mesh;
     if (!(mesh as unknown as { isMesh?: boolean }).isMesh || !mesh.geometry) return;
+    // Wireframe overlays share the source geometry and would double count.
+    if ((mesh.userData as { wireOverlay?: boolean }).wireOverlay) return;
     const geometry = mesh.geometry as THREE.BufferGeometry;
     const index = geometry.getIndex();
     const position = geometry.getAttribute("position");
